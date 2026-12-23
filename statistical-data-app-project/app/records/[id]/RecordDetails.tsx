@@ -1,6 +1,5 @@
 import prisma from '@/lib/actions/db';
 import { notFound } from 'next/navigation';
-import { SingleRecordPageProps } from './page';
 import removeRecord from '@/lib/actions/recordsActions';
 import Link from 'next/link';
 import RecordGraph from './RecordGraph';
