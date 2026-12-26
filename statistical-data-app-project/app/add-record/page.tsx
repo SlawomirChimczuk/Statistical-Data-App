@@ -10,7 +10,7 @@ export default function AddRecord() {
         <Sidebar />
         <main className='mx-14 py-8'>
             <h2 className='text-3xl text-black'>
-                Analytics
+                Add Record
             </h2>
             <p className='text-mauve-400'>Get your current data information</p>
 

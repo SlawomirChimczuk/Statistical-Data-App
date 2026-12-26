@@ -38,18 +38,25 @@ export default function AddRecordChildForm({datasets} : AddRecordChildFormProps)
         <div className='flex flex-col space-x-4'>
             
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-y-2">
+                <div className="text-sm text-mauve-400">Choose dataset to add sub-record</div>
 
-                <div className="text-sm text-mauve-400">Choose dateset to add sub-record</div>
-                <select 
-                    className="px-4 mb-2 py-2 bg-white rounded-xl lg:w-1/2 border border-mauve-200 shadow-xs transition duration-300 focus:outline-none focus:ring-0  focus:border-stone-800"
-                    {...register("ParentRecordId", {required: true})}
-                    >
-                        {datasets.map((data) => (
-                            <option key={data.id} value={data.id}>
-                                {data.name}
-                            </option>
-                    ))}
-                </select>
+                <div className="flex gap-1">
+                    <select 
+                        className="px-4 py-2 bg-white rounded-xl lg:w-1/2 border border-mauve-200 shadow-xs transition duration-300 focus:outline-none focus:ring-0  focus:border-stone-800"
+                        {...register("ParentRecordId", {required: true})}
+                        >
+                            <option value="">Select a dataset...</option>
+                            {datasets.map((data) => (
+                                <option key={data.id} value={data.id}>
+                                    {data.name}
+                                </option>
+                        ))}
+                    </select>
+                    {errors.ParentRecordId && (
+                        <span className="text-rose-500 py-2 px-1 text-xs">{`${errors.ParentRecordId.message}`}</span>
+                    )}
+                </div>
+
                 <div className="flex gap-1">
                     <input 
                         {...register("labelNameChild")}
