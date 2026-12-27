@@ -1,9 +1,9 @@
 "use client";
 import { useRouter } from 'next/navigation';
-import type { AnalyticStatsProps } from './AnalyticsStats'
+import { DatasetsListProps } from '@/lib/types';
 
 
-export default function AnalyticsDatasetsTable({datasets}: AnalyticStatsProps) {
+export default function AnalyticsDatasetsTable({datasets}: DatasetsListProps) {
 
     const router = useRouter();
 

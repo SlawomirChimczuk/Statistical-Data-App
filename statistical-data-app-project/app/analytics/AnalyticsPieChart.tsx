@@ -1,11 +1,11 @@
 "use client";
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
-import type { AnalyticStatsProps } from "./AnalyticsStats";
+import { DatasetsListProps } from "@/lib/types";
 
 const COLORS = ["#292524", "#57534e", "#78716c", "#a8a29e", "#d6d3d1"];
 
-export default function AnalyticsPieChart({ datasets }: AnalyticStatsProps) {
+export default function AnalyticsPieChart({ datasets }: DatasetsListProps) {
   const chartData = datasets
     .filter((dataset) => dataset._count.records > 0)
     .map((dataset) => ({

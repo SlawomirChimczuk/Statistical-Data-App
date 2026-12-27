@@ -1,21 +1,6 @@
-import React from 'react'
+import { DatasetsListProps } from '@/lib/types';
 
-export type AnalyticDataProps = {
-    id: string;
-    name: string;
-    description: string | null;
-    createdAt: Date;
-    updatedAt: Date;
-    _count: {
-    records: number;
-  };
-}
-
-export type AnalyticStatsProps = {
-    datasets: AnalyticDataProps[];
-}
-
-export default function AnalyticsStats({datasets} : AnalyticStatsProps) {
+export default function AnalyticsStats({datasets} : DatasetsListProps) {
 
     const parentRecords = datasets.length;
     const subRecords = datasets.reduce((acc, sum) => acc + sum._count.records , 0);
