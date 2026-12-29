@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordItem } from "@/lib/types";
 import {
   AreaChart,
   Area,
@@ -9,13 +10,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-
-type RecordItem = {
-  id: string;
-  label: string;
-  value: number;
-  recordedAt: Date;
-};
 
 export default function RecordGraph({ records }: { records: RecordItem[] }) {
   const chartData = records.map((record) => ({
