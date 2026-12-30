@@ -1,23 +1,23 @@
 export type DatasetsWithCount = {
-  id: string;
-  name: string;
-  description: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-  _count: {
-    records: number;
-  };
+    id: string;
+    name: string;
+    description: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+    _count: {
+        records: number;
+    };
 };
 
 export type DatasetsListProps = {
-  datasets: DatasetsWithCount[];
+    datasets: DatasetsWithCount[];
 };
 
 export type RecordItem = {
-  id: string;
-  label: string;
-  value: number;
-  recordedAt: Date;
+    id: string;
+    label: string;
+    value: number;
+    recordedAt: Date;
 };
 
 export type FullRecordItem = RecordItem & {

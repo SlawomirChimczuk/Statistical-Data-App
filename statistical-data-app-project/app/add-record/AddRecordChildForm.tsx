@@ -43,7 +43,7 @@ export default function AddRecordChildForm({datasets} : AddRecordChildFormProps)
                 <div className="flex gap-1">
                     <select 
                         className="px-4 py-2 bg-white rounded-xl lg:w-1/2 border border-mauve-200 shadow-xs transition duration-300 focus:outline-none focus:ring-0  focus:border-stone-800"
-                        {...register("ParentRecordId", {required: true})}
+                        {...register("ParentRecordId")}
                         >
                             <option value="">Select a dataset...</option>
                             {datasets.map((data) => (
