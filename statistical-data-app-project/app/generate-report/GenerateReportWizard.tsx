@@ -6,12 +6,13 @@ import GenerateRaportList from "./GenerateRaportList";
 
 import { RaportDataSchema } from "@/lib/schemas";
 import GenerateRaportFrom from "./GenerateRaportFrom";
+import GenerateRaportSummary from "./GenerateRaportSummary";
 
 
 export default function GenerateReportWizard({datasets} : DatasetsListProps) {
 
     // Steps for each view in Wizard
-    const [step, setStep] = useState<1 | 2 | 3>(3);
+    const [step, setStep] = useState<1 | 2 | 3>(1);
 
     // All actions for Step 1 in Wizard
     const [selectedCheckboxParentId, setSelectedCheckboxParentId] = useState<string>('');
@@ -19,6 +20,10 @@ export default function GenerateReportWizard({datasets} : DatasetsListProps) {
     const [isPending, startTransition] = useTransition();
     const [expandedParentId, setExpandedParentId] = useState<string | null>(null);
     const [loadedChildren, setLoadedChildren] = useState<Record<string, FullRecordItem[]>>({});
+
+    const selectedDataset = datasets.find(d => d.id === selectedCheckboxParentId);
+
+    const selectedRecords = (loadedChildren[selectedCheckboxParentId] ?? []).filter(record => selectedChildIds.includes(record.id));
 
     // All actions for Step 2 in Wizard
     const [reportDetails, setReportDetails] = useState<RaportDataSchema>({
@@ -31,6 +36,23 @@ export default function GenerateReportWizard({datasets} : DatasetsListProps) {
     });
     
     // All actions for Step 3 in Wizard
+
+    async function handleCreateFullReport() {
+        
+        const raportData = {
+            ...reportDetails,
+            datasetId: selectedDataset?.id ?? '',
+            datasetNames: selectedDataset?.name ?? '',
+            datasetDescription: selectedDataset?.description ?? null,
+            records: selectedRecords,
+        }
+
+        console.log("Full Raport Data :", raportData);
+        
+    }
+    
+ 
+
 
     return (
         <div>
@@ -80,18 +102,15 @@ export default function GenerateReportWizard({datasets} : DatasetsListProps) {
 
 
             {step === 3 && (
-                <div>
-                    
+                
+                <GenerateRaportSummary 
+                    reportDetails={reportDetails}
+                    selectedDataset={selectedDataset}
+                    selectedRecords={selectedRecords}
+                    setStep={setStep}
+                    createFullReport={handleCreateFullReport}
+                />
 
-
-                    <button
-                        type="button"
-                        onClick={() => setStep(2)} 
-                        className={`cursor-pointer mt-3 px-5 py-2 bg-stone-800 text-white rounded-xl shadow-xs transition duration-300 hover:bg-stone-300 hover:text-stone-800 hover:border-stone-800 hover:shadow-md`}
-                        >
-                            Back
-                    </button>
-                </div>
             )}
 
         </div>
