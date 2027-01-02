@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import prisma from "./db";
-import { datasetChildSchema, DatasetChildSchema, DatasetSchema, datasetSchema } from "../schemas";
+import { datasetChildSchema, DatasetChildSchema, DatasetSchema, datasetSchema, RaportDataSchema, raportDataSchema } from "../schemas";
+import { FullRecordItem } from "../types";
+import { redirect } from "next/navigation";
 
 export default async function removeRecord(recordId: string, datasetId: string) {
     await prisma.record.delete({ where: { id: recordId } });
@@ -85,3 +87,40 @@ export async function getChildData(datasetId: string) {
         orderBy: { createdAt: "desc" },
     });
 }
+
+export async function createReport(payload: {
+    reportDetails: RaportDataSchema;
+    datasetName: string;
+    datasetDescription: string | null;
+    selectedRecords: FullRecordItem[];
+}) {
+    const parsed = raportDataSchema.safeParse(payload.reportDetails);
+
+    if (!parsed.success || payload.selectedRecords.length === 0) {
+        return { error: "Validation failed or no records selected" };
+    }
+
+    try {
+        await prisma.report.create({
+            data: {
+                title: parsed.data.raportTitle,
+                firstName: parsed.data.raportFirstName,
+                lastName: parsed.data.raportLastName,
+                email: parsed.data.raportEmail,
+                category: parsed.data.raportSelectList,
+                notes: parsed.data.raportNotes || null,
+                datasetName: payload.datasetName,
+                datasetDescription: payload.datasetDescription,
+                recordsSnapshot: JSON.stringify(payload.selectedRecords),
+            },
+        });
+    } catch (error) {
+        console.error("Failed to create report:", error);
+        return { error: "Failed to save report to database" };
+    }
+
+    revalidatePath("/reports");
+    redirect("/reports");
+}
+
+

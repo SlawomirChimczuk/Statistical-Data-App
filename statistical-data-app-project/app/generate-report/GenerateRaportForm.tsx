@@ -14,7 +14,6 @@ export default function GenerateRaportFrom({reportDetails, setReportDetails, set
         register,
         handleSubmit,
         formState: {errors, isSubmitting},
-        reset,
     } = useForm<RaportDataSchema>({
         resolver: zodResolver(raportDataSchema),
         defaultValues: reportDetails,

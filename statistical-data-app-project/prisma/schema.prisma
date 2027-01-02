@@ -37,14 +37,15 @@ model Record {
 }
 
 model Report {
-  id           String    @id @default(cuid())
-  title        String
-  targetName   String
-  notes        String?
-  recordsCount Int
-  totalValue   Float
-  avgValue     Float
-  dateFrom     DateTime?
-  dateTo       DateTime?
-  createdAt    DateTime  @default(now())
+  id                 String   @id @default(cuid())
+  title              String
+  firstName          String
+  lastName           String
+  email              String
+  category           String
+  notes              String?
+  datasetName        String
+  datasetDescription String?
+  recordsSnapshot    String
+  createdAt          DateTime @default(now())
 }

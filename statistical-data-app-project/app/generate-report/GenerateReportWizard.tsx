@@ -5,8 +5,9 @@ import { useState, useTransition } from "react";
 import GenerateRaportList from "./GenerateRaportList";
 
 import { RaportDataSchema } from "@/lib/schemas";
-import GenerateRaportFrom from "./GenerateRaportFrom";
+import GenerateRaportFrom from "./GenerateRaportForm";
 import GenerateRaportSummary from "./GenerateRaportSummary";
+import { createReport } from "@/lib/actions/recordsActions";
 
 
 export default function GenerateReportWizard({datasets} : DatasetsListProps) {
@@ -37,22 +38,25 @@ export default function GenerateReportWizard({datasets} : DatasetsListProps) {
     
     // All actions for Step 3 in Wizard
 
-    async function handleCreateFullReport() {
-        
-        const raportData = {
-            ...reportDetails,
-            datasetId: selectedDataset?.id ?? '',
-            datasetNames: selectedDataset?.name ?? '',
-            datasetDescription: selectedDataset?.description ?? null,
-            records: selectedRecords,
-        }
+    function handleCreateFullReport() {
 
-        console.log("Full Raport Data :", raportData);
-        
+        if(!selectedDataset) return;
+
+        startTransition(async () => {
+
+
+            const raportData = await createReport({
+                reportDetails,
+                datasetName: selectedDataset?.name ?? "",
+                datasetDescription: selectedDataset?.description ?? null,
+                selectedRecords,
+            });
+
+            if(raportData?.error){
+                alert(raportData.error)
+            }
+        });   
     }
-    
- 
-
 
     return (
         <div>
@@ -109,6 +113,7 @@ export default function GenerateReportWizard({datasets} : DatasetsListProps) {
                     selectedRecords={selectedRecords}
                     setStep={setStep}
                     createFullReport={handleCreateFullReport}
+                    isSubmitting={isPending}
                 />
 
             )}
